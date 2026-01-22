@@ -173,5 +173,22 @@ While attempting to tune the PID (Adjusting kp, ki, and kd to balance effectivel
 
 A self-balancing robot is attempting to balance what is known as an inverted pendulum. My design for the robot chassis does not have a high center of mass so it can't balance like an inverted pendulum. In fact, it's so light the the wires connected to the buck converter and ESP-32 are actually throwing it off balance. I need to redesign the robot so that it has a position for a weight above its center.
 
-Check back soon for more updates.
+## A hiatus, and more problems
+It's been a while since I've updated this. This project is still in progress, but I've had a few problems that I will explain here in case it helps somebody else avoid my fate in the future.
+
+### The first problem: Weak motors
+This problem was the most expensive one to solve. After looking at my robot more closely, I realized the motors were too weak to effectively control the robot. I reached out to an engineering student friend of mine to ask about this, and after he explained the calculations, I did them and realized my motors were *significantly* weaker than I thought they were. I won't go through most of the calculations here (feel free to reach out if you're curious) but you essentially must calculate the required torque based on the eventual weight of your two-wheel robot. Using this, you need to calculate the driving resistance, and the force required to balance the robot (For this last part, I overestimated theta to be 45 degrees, despite this being incredibly unlikely to recover from). After you find these forces, add them and multiply this by the wheel radius to get your torque.
+
+After I figured out the torque, I needed to buy new motors. These were wildly more expensive than the existing ones I had, as well as a lot bigger. I wired them up and they seemed to sort of work, but they were behaving unpredictably. I then realized I forgot to account for their current needs in my power supply.
+
+### The second problem: A weak power supply
+Finding a new power supply was a chore, because I was previously using a buck converter and these are limited to 3A maximum current. These draw 2A-3A *each* so that wouldn't work. I simply could not find a wired solution that would do what I needed, so I switched to using AA batteries and no converter. This has the benefit of being disconnected from the wall, and if I put the batteries at the top of my robot it helps the inverted pendulum become more stable. I have two packs of 4 AA batteries in parallel, which is a little over 6 volts. This setup supplies a lot more current.
+
+### The third problem: A weak motor driver
+After setting this up, I decided to check the maximum current of my motor driver just in case it would be unable to drive my motors; it's a good thing I did. Turns out, the motor driver can only supply 1.2A of continuous current! This is a pitifully small amount that would absolutely not be able to run these new motors. I had to buy a new motor driver, which (following the theme) was significantly more expensive. I am now waiting for this to arrive.
+
+## A new chassis
+The silver lining to all of these problems is that I was able to redesign my robot chassis. It now uses a design inspired by some existing two-wheeled robots, with flat platforms for the electronics that are supported by metal poles on the sides. This approach is way more flexible, and also just looks way better and was easier to model. I'll add a picture soon.
+
+Check back soon for more updates!
 ## ...
