@@ -1,3 +1,5 @@
 main:
   - title: "Experience"
     url: /experience
+  - title: "Transcript"
+    url: /transcript
