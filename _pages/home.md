@@ -5,11 +5,10 @@ author: Jonathan Bonham
 layout: collection
 collection: projects
 entries_layout: grid
+sort_by: order
 ---
 
-Welcome to my website! This is where I post information about my projects and technical experience.
-
-I am a 3rd year Computing Science Specialization student at the University of Alberta. My primary interests are embedded development, robotics (especially autonomous robotics), and DevOps. I am currently a Software Co-Lead for the [Autonomous Robotic Vehicle Project](/experience/arvp) club, and a Software Development Intern at ISS Mine Safety.
+Hi! I'm Jonathan, a third-year Computing Science student at the University of Alberta. I'm a Software Co-Lead for the [Autonomous Robotic Vehicle Project](/experience/arvp) club and a Software Development Intern at ISS Mine Safety. I am interested in autonomous robotics and embedded systems. 
 
 Outside of school, I enjoy hiking, camping, biking, and gardening.
 

@@ -2,7 +2,10 @@
 title: Image-Based Visual Servo
 excerpt: A visual control algorithm for autonomous robotics
 collection: projects
+order: 20
 ---
+
+My first real project for [ARVP](/experience/arvp): an image-based visual servo (IBVS) controller that lets the companion robot Koda align to visual targets even though it has no Doppler Velocity Logger. A ROS2 action server computes velocities from the error between the current and target image points using an interaction matrix, with feedback, cancellation, and a caller-defined alignment threshold. It was tested on the real robot and shipped in a limited form (Y/Z alignment only) for RoboSub 2025, with fuller use planned for RoboSub 2026.
 
 ## Background
 As my first ever 'real' project for [ARVP](/experience/arvp), I was tasked with developing a visual servo control algorithm for our secondary companion robot, Koda. See, unlike on our main robot, Koda does not have a *Doppler Velocity Logger* (DVL). What this means is that it doesn't actually know where it is when it moves, it only knows its velocity. While it does have an *Inertial Measurement Unit* (IMU), this should not be used for position information because it isn't nearly as accurate. Since we wanted Koda to be able to do some tasks, we needed a way for it to move to certain places without relying on positional data. This is where visual servoing comes in.

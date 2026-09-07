@@ -2,7 +2,11 @@
 title: Linux and Server Administration
 excerpt: Some information about my servers, and the ways I use Linux.
 collection: projects
+order: 40
 ---
+
+My Linux servers and self-hosted services, running since 2017.
+
 This project doesn't really fit the time frame of a normal project. For starters, it's been a part of my life since 2017. It also isn't ending anytime soon, probably ever. Because of this, I won't go over the timeline from start to end like I normally would. Instead, I'll detail a few of my favourite parts.
 ## Basics
 ### Linux

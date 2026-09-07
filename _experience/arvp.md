@@ -1,5 +1,5 @@
 ---
-title: ARVP (Janary 2025 - Present)
+title: ARVP (January 2025 - Present)
 excerpt: Robotics Club
 collection: experience
 ---
