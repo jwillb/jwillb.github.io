@@ -1,11 +1,11 @@
 ---
 title: Two-Wheeled Vision Robot
-excerpt: A semi-autonomous two-wheeled balancing robot built with an ESP-32 and a Raspberry Pi
+excerpt: A semi-autonomous two-wheeled balancing robot — an ESP-32 prototype, rebuilt on a Raspberry Pi Zero 2W with Zenoh
 collection: projects
 order: 10
 ---
 
-An ESP-32 balances this two-wheeled robot with a PID controller written in C using ESP-IDF and FreeRTOS, reading an MPU6050 IMU over I2C and driving the motors with PWM, while a Raspberry Pi handles the vision side and the chassis is modeled in OpenSCAD. It is still in progress. The control loop is tuned, but the real issues turned out to be mechanical and electrical (underpowered motors, an undersized power supply, and a motor driver rated below the motors' draw), so I redesigned the chassis and a stronger motor driver is on order.
+This robot has two builds now. The first one balanced on two wheels using an ESP-32, with a PID controller written in C using ESP-IDF and FreeRTOS, reading an MPU6050 IMU over I2C and driving the motors with PWM, while a Raspberry Pi handled the vision side. The rebuild moves the control software onto a Raspberry Pi Zero 2W using Zenoh. The chassis is modeled in OpenSCAD, and the project is still in progress.
 
 ## Background
 As the current Software Co-Lead of [ARVP](/experience/arvp), I decided that I wanted to learn more about the other systems that make the robot work. What better way to do this than make my own robot? I decided to make a robot that uses two wheels for a few reasons:
@@ -189,10 +189,7 @@ After I figured out the torque, I needed to buy new motors. These were wildly mo
 Finding a new power supply was a chore, because I was previously using a buck converter and these are limited to 3A maximum current. These draw 2A-3A *each* so that wouldn't work. I simply could not find a wired solution that would do what I needed, so I switched to using AA batteries and no converter. This has the benefit of being disconnected from the wall, and if I put the batteries at the top of my robot it helps the inverted pendulum become more stable. I have two packs of 4 AA batteries in parallel, which is a little over 6 volts. This setup supplies a lot more current.
 
 ### The third problem: A weak motor driver
-After setting this up, I decided to check the maximum current of my motor driver just in case it would be unable to drive my motors; it's a good thing I did. Turns out, the motor driver can only supply 1.2A of continuous current! This is a pitifully small amount that would absolutely not be able to run these new motors. I had to buy a new motor driver, which (following the theme) was significantly more expensive. I am now waiting for this to arrive.
+After setting this up, I decided to check the maximum current of my motor driver just in case it would be unable to drive my motors; it's a good thing I did. Turns out, the motor driver can only supply 1.2A of continuous current! This is a pitifully small amount that would absolutely not be able to run these new motors. I had to buy a new motor driver, which (following the theme) was significantly more expensive.
 
-## A new chassis
-The silver lining to all of these problems is that I was able to redesign my robot chassis. It now uses a design inspired by some existing two-wheeled robots, with flat platforms for the electronics that are supported by metal poles on the sides. This approach is way more flexible, and also just looks way better and was easier to model. I'll add a picture soon.
-
-Check back soon for more updates!
-## ...
+## The end, and a new beginning
+After some deliberation, I realized that the goal of having a balancing robot with a camera, Raspberry Pi, and a microcontroller on it is not possible at this size. Not only that, but it also does not align with my goals. A robot with just a microcontroller on it would be able to balance well, but I am no longer interested in a robot simply balancing. I am now much more interested in robot learning, especially reinforcement learning, and computer vision. The robot should be a platform where I can explore those topics. This is why I am in the process of redesigning my robot not to balance. It will still rely on differential drive for locomotion, but the platform rests on the ground. This version also eschews the microcontroller for a Pi-only control scheme. Though lacking in standard embedded systems, it will be a great platform for exploring edge artificial intelligence and robot learning.

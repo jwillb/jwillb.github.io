@@ -1,9 +1,17 @@
 Jonathan Bonham:
   name: "Jonathan Bonham"
-  bio: "Computing Science student at the University of Alberta. Software Co-Lead for ARVP, Software Development Intern at ISS Mine Safety."
+  bio: "Computing Science student at the University of Alberta, graduating June 2028. Software Co-Lead for ARVP, Software Development Intern at ISS Mine Safety."
 #  avatar: "assets/images/Jonathan.png"
   links:
+    - label: "jonathanwbon@protonmail.com"
+      icon: "fas fa-fw fa-envelope-square"
+      url: "mailto:jonathanwbon+inquiry@protonmail.com"
+    - label: "Resume (PDF)"
+      icon: "fas fa-fw fa-file-pdf"
+      url: "https://jwillb.net/resume/JBonham_Resume.pdf"
     - label: "GitHub"
+      icon: "fab fa-fw fa-github"
       url: "https://github.com/jwillb"
     - label: "LinkedIn"
+      icon: "fab fa-fw fa-linkedin"
       url: "https://linkedin.com/in/jwillb"
